@@ -1,0 +1,666 @@
+{
+  "source": "https://brainstellar.com/",
+  "puzzles": {
+    "1": {
+      "title": "Rolling the bullet",
+      "difficulty": "easy"
+    },
+    "2": {
+      "title": "Pirates & The Treasure",
+      "difficulty": "easy"
+    },
+    "3": {
+      "title": "The Returning Explorer",
+      "difficulty": "easy"
+    },
+    "4": {
+      "title": "Which Switch?",
+      "difficulty": "easy"
+    },
+    "5": {
+      "title": "Lucky Candy",
+      "difficulty": "easy"
+    },
+    "6": {
+      "title": "All Girls World?",
+      "difficulty": "easy"
+    },
+    "7": {
+      "title": "Tigers & The Sheep",
+      "difficulty": "easy"
+    },
+    "8": {
+      "title": "Duck & Fox",
+      "difficulty": "easy"
+    },
+    "9": {
+      "title": "The Plane in the Wind",
+      "difficulty": "easy"
+    },
+    "10": {
+      "title": "Burning Cords",
+      "difficulty": "easy"
+    },
+    "11": {
+      "title": "Pair of Socks",
+      "difficulty": "easy"
+    },
+    "12": {
+      "title": "Antipodal points",
+      "difficulty": "easy"
+    },
+    "13": {
+      "title": "Half Time",
+      "difficulty": "easy"
+    },
+    "14": {
+      "title": "Monty Hall Problem",
+      "difficulty": "easy"
+    },
+    "15": {
+      "title": "Prisoner's Hat",
+      "difficulty": "easy"
+    },
+    "16": {
+      "title": "Knight and Knave",
+      "difficulty": "easy"
+    },
+    "17": {
+      "title": "Water & Wine",
+      "difficulty": "easy"
+    },
+    "18": {
+      "title": "100 Light bulbs",
+      "difficulty": "easy"
+    },
+    "19": {
+      "title": "UnBiased coin",
+      "difficulty": "easy"
+    },
+    "20": {
+      "title": "You have a train to catch!",
+      "difficulty": "easy"
+    },
+    "21": {
+      "title": "2 Eggs",
+      "difficulty": "easy"
+    },
+    "22": {
+      "title": "e^Pi or Pi^e",
+      "difficulty": "hard"
+    },
+    "23": {
+      "title": "Shooting in Circle",
+      "difficulty": "easy"
+    },
+    "24": {
+      "title": "Invisible Dice",
+      "difficulty": "easy"
+    },
+    "25": {
+      "title": "Daughter or Son",
+      "difficulty": "easy"
+    },
+    "26": {
+      "title": "Dark Room Deck",
+      "difficulty": "easy"
+    },
+    "27": {
+      "title": "Cheating Husbands",
+      "difficulty": "easy"
+    },
+    "28": {
+      "title": "Father of lies",
+      "difficulty": "easy"
+    },
+    "29": {
+      "title": "Devil's Penny",
+      "difficulty": "easy"
+    },
+    "30": {
+      "title": "Witches at the coffee shop",
+      "difficulty": "easy"
+    },
+    "31": {
+      "title": "Poisonous wine",
+      "difficulty": "easy"
+    },
+    "32": {
+      "title": "Half Heads",
+      "difficulty": "easy"
+    },
+    "101": {
+      "title": "Drunk Passenger",
+      "difficulty": "medium"
+    },
+    "102": {
+      "title": "Stick to Triangle",
+      "difficulty": "medium"
+    },
+    "103": {
+      "title": "Rabbit on the Staircase",
+      "difficulty": "medium"
+    },
+    "104": {
+      "title": "Sharing Wood",
+      "difficulty": "medium"
+    },
+    "105": {
+      "title": "Infinity & Beyond",
+      "difficulty": "medium"
+    },
+    "106": {
+      "title": "Chuck a Luck",
+      "difficulty": "medium"
+    },
+    "107": {
+      "title": "MULTILINGUAL",
+      "difficulty": "medium"
+    },
+    "108": {
+      "title": "Guess the Toss",
+      "difficulty": "medium"
+    },
+    "109": {
+      "title": "Pattern on Snowflakes",
+      "difficulty": "medium"
+    },
+    "110": {
+      "title": "King's Salary",
+      "difficulty": "medium"
+    },
+    "111": {
+      "title": "Counting on friends",
+      "difficulty": "medium"
+    },
+    "112": {
+      "title": "Random Ratio",
+      "difficulty": "medium"
+    },
+    "114": {
+      "title": "Second Chance",
+      "difficulty": "medium"
+    },
+    "115": {
+      "title": "Innocent Monkey",
+      "difficulty": "medium"
+    },
+    "116": {
+      "title": "Consecutive Heads",
+      "difficulty": "medium"
+    },
+    "117": {
+      "title": "Chess Tournament",
+      "difficulty": "medium"
+    },
+    "118": {
+      "title": "Number of Double Heads",
+      "difficulty": "medium"
+    },
+    "119": {
+      "title": "Breaking Stick",
+      "difficulty": "medium"
+    },
+    "120": {
+      "title": "Prisoner's Hat (multicolor)",
+      "difficulty": "medium"
+    },
+    "121": {
+      "title": "Rainbow Hats",
+      "difficulty": "medium"
+    },
+    "122": {
+      "title": "2 Equations & 3 Unknowns",
+      "difficulty": "medium"
+    },
+    "123": {
+      "title": "Domino Covering",
+      "difficulty": "medium"
+    },
+    "124": {
+      "title": "Fruit Magic",
+      "difficulty": "medium"
+    },
+    "125": {
+      "title": "Catching Ants",
+      "difficulty": "medium"
+    },
+    "126": {
+      "title": "Color Complex",
+      "difficulty": "medium"
+    },
+    "127": {
+      "title": "Light Bulbs in circle",
+      "difficulty": "medium"
+    },
+    "128": {
+      "title": "Chocolate Bar",
+      "difficulty": "medium"
+    },
+    "129": {
+      "title": "Dead Men Walking",
+      "difficulty": "medium"
+    },
+    "130": {
+      "title": "Square Infection",
+      "difficulty": "medium"
+    },
+    "201": {
+      "title": "Colored Runs of Cards",
+      "difficulty": "hard"
+    },
+    "202": {
+      "title": "Drunk Ant",
+      "difficulty": "hard"
+    },
+    "203": {
+      "title": "Distance from North Pole",
+      "difficulty": "hard"
+    },
+    "204": {
+      "title": "Expected Breakup Length",
+      "difficulty": "hard"
+    },
+    "205": {
+      "title": "Messing with Envelops",
+      "difficulty": "hard"
+    },
+    "206": {
+      "title": "Collecting Lucky coupons",
+      "difficulty": "hard"
+    },
+    "207": {
+      "title": "The Noodles",
+      "difficulty": "hard"
+    },
+    "208": {
+      "title": "Distinct Number Draws",
+      "difficulty": "hard"
+    },
+    "209": {
+      "title": "Greed for an ACE",
+      "difficulty": "hard"
+    },
+    "210": {
+      "title": "Random point on disk",
+      "difficulty": "hard"
+    },
+    "211": {
+      "title": "Enclosing The Center",
+      "difficulty": "hard"
+    },
+    "213": {
+      "title": "Sum To One",
+      "difficulty": "hard"
+    },
+    "215": {
+      "title": "Random Walk",
+      "difficulty": "hard"
+    },
+    "216": {
+      "title": "Left Some Candies",
+      "difficulty": "hard"
+    },
+    "217": {
+      "title": "Catching the Submarine",
+      "difficulty": "hard"
+    },
+    "218": {
+      "title": "Catching the Spy",
+      "difficulty": "hard"
+    },
+    "220": {
+      "title": "Pure Gold",
+      "difficulty": "hard"
+    },
+    "221": {
+      "title": "Game of Divisors",
+      "difficulty": "deadly"
+    },
+    "222": {
+      "title": "Counter Strike",
+      "difficulty": "hard"
+    },
+    "223": {
+      "title": "Sharing a Secret",
+      "difficulty": "hard"
+    },
+    "224": {
+      "title": "Weights Reckoning",
+      "difficulty": "hard"
+    },
+    "225": {
+      "title": "Gas Stations on Circular Trek",
+      "difficulty": "hard"
+    },
+    "226": {
+      "title": "Bricking Box",
+      "difficulty": "hard"
+    },
+    "1002": {
+      "title": "To Begin or Not to begin?",
+      "difficulty": "medium"
+    },
+    "1003": {
+      "title": "Crazy Postman",
+      "difficulty": "medium"
+    },
+    "1004": {
+      "title": "Single Bid",
+      "difficulty": "medium"
+    },
+    "1005": {
+      "title": "Waiting for a Truck",
+      "difficulty": "medium"
+    },
+    "1006": {
+      "title": "The Blind Archer",
+      "difficulty": "medium"
+    },
+    "1008": {
+      "title": "Bullets of Fate",
+      "difficulty": "deadly"
+    },
+    "1009": {
+      "title": "Clan Size",
+      "difficulty": "deadly"
+    },
+    "1011": {
+      "title": "Min & Max",
+      "difficulty": "medium"
+    },
+    "1012": {
+      "title": "Prisoner's Hat (Infinity)",
+      "difficulty": "deadly"
+    },
+    "1013": {
+      "title": "Crazy Clock",
+      "difficulty": "medium"
+    },
+    "1014": {
+      "title": "Candy Game",
+      "difficulty": "medium"
+    },
+    "1015": {
+      "title": "Overlapping Coins",
+      "difficulty": "medium"
+    },
+    "1016": {
+      "title": "Scaling a Square",
+      "difficulty": "medium"
+    },
+    "1017": {
+      "title": "Consecutive sums",
+      "difficulty": "hard"
+    },
+    "1018": {
+      "title": "Intersecting Pillars",
+      "difficulty": "hard"
+    },
+    "1019": {
+      "title": "Weird Sequences",
+      "difficulty": "medium"
+    },
+    "1020": {
+      "title": "Color Switches",
+      "difficulty": "hard"
+    }
+  },
+  "topics": {
+    "971": [
+      6,
+      14,
+      24,
+      25,
+      30,
+      108,
+      205
+    ],
+    "972": [
+      6,
+      24,
+      28,
+      30,
+      108,
+      205
+    ],
+    "973": [
+      5,
+      11,
+      32,
+      107,
+      109,
+      121,
+      223,
+      1017
+    ],
+    "974": [
+      109,
+      1003,
+      206,
+      208,
+      1008,
+      1009
+    ],
+    "975": [
+      101,
+      201,
+      207,
+      1020
+    ],
+    "976": [
+      5,
+      106,
+      118,
+      1014,
+      1015,
+      201,
+      207,
+      208,
+      216,
+      1020
+    ],
+    "977": [
+      115,
+      118,
+      1003,
+      204,
+      205,
+      209,
+      1009
+    ],
+    "978": [
+      119,
+      1003,
+      1006,
+      1011,
+      204
+    ],
+    "979": [
+      9,
+      12,
+      20,
+      23,
+      102,
+      112,
+      119,
+      125,
+      1015,
+      1016,
+      22,
+      203,
+      210,
+      211,
+      213,
+      1018
+    ],
+    "980": [
+      3,
+      13,
+      103,
+      115,
+      116,
+      1002,
+      1013,
+      1019,
+      202,
+      209,
+      213
+    ],
+    "981": [
+      116,
+      118,
+      1014,
+      201
+    ],
+    "982": [
+      1,
+      32,
+      130,
+      202,
+      215,
+      1008,
+      1009
+    ],
+    "983": [
+      1014,
+      202,
+      215
+    ],
+    "984": [
+      109,
+      1003,
+      206,
+      208
+    ],
+    "985": [
+      20,
+      1005
+    ],
+    "986": [
+      21,
+      114,
+      1004,
+      1011,
+      209,
+      217,
+      218
+    ],
+    "987": [
+      1,
+      2,
+      7,
+      8,
+      15,
+      16,
+      27,
+      29,
+      106,
+      117,
+      120,
+      121,
+      129,
+      1002,
+      1014,
+      217,
+      218,
+      220,
+      222,
+      221,
+      1008,
+      1012
+    ],
+    "988": [
+      17,
+      104,
+      110,
+      114,
+      1004,
+      205
+    ],
+    "989": [
+      19,
+      111,
+      206,
+      208,
+      1009
+    ],
+    "990": [
+      18,
+      26,
+      32,
+      103,
+      127,
+      1019,
+      1017
+    ],
+    "991": [
+      3,
+      4,
+      7,
+      8,
+      10,
+      12,
+      15,
+      16,
+      18,
+      21,
+      26,
+      27,
+      31,
+      105,
+      110,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      1011,
+      1013,
+      1016,
+      1019,
+      217,
+      218,
+      220,
+      222,
+      223,
+      224,
+      225,
+      226,
+      1017,
+      1018,
+      221,
+      1012
+    ],
+    "992": [
+      19,
+      29,
+      117,
+      210,
+      211,
+      213,
+      1008
+    ],
+    "993": [
+      1002,
+      1004,
+      1006,
+      201,
+      205
+    ],
+    "994": [
+      1003,
+      202,
+      213,
+      215,
+      216,
+      1009
+    ]
+  }
+}

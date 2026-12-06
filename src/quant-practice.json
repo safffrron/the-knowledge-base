@@ -1,0 +1,506 @@
+{
+  "971": {
+    "goal": "Explain how a report was generated before conditioning on it.",
+    "reference": "bayes",
+    "problems": [
+      {
+        "problem": "A shuffled deck contains two red and two black cards. A host inspects the first two cards, and if one or more are red, points to a uniformly chosen red card among them. Given that the host points to the FIRST card, what is the chance that both are red?",
+        "hint": "Weight the possible colors by the probability the host sends this exact message.",
+        "solution": "RR has prior 1/6 and likelihood 1/2. RB has prior 1/3 and likelihood 1. These are the only cases. The posterior is (1/12)/(1/12 + 1/3) = 1/5."
+      },
+      {
+        "problem": "A fair die is rolled twice. Compare P(sum is 9) given (a) at least one 5, (b) a uniformly chosen roll is reported and it is 5, (c) a host always reports the larger roll and reports 5.",
+        "hint": "Count ordered pairs under each reporting rule.",
+        "solution": "(a) There are 11 pairs and two sum to 9, so 2/11. (b) The unreported die is independent, so 1/6. (c) There are 25 − 16 = 9 pairs with maximum 5, so 2/9."
+      },
+      {
+        "problem": "A bag is equally likely to hold 1 or 3 red balls out of 4. You observe one red draw. What is the chance the next draw is red with replacement? Without?",
+        "hint": "Update the bag probability once, then compute predictions under the two protocols.",
+        "solution": "Posterior weights are 1/4 and 3/4. With replacement the prediction is (1/4)(1/4)+(3/4)(3/4)=5/8. Without replacement it is (1/4)·0+(3/4)(2/3)=1/2."
+      }
+    ]
+  },
+  "972": {
+    "goal": "Use likelihood ratios, calculate posterior predictions, and recognize dependence caused by latent variables.",
+    "reference": "bayes",
+    "problems": [
+      {
+        "problem": "A coin has head probability 1/4 or 3/4, each equally likely. Given the first head occurred on toss three, find the chance of heads next and the chance that both of the next two tosses are heads.",
+        "hint": "Likelihood of the record is (1−p)²p.",
+        "solution": "Posterior odds of the low-p coin to the high-p coin are 3:1. The predictive head probability is 3/8. The two-head probability is (3/4)(1/16)+(1/4)(9/16)=3/16, which exceeds (3/8)²."
+      },
+      {
+        "problem": "Choose p uniformly on [0,1]. Conditional on p, toss a p-coin independently. Given 4 heads in 6 tosses, find the probability the next 3 tosses are all heads.",
+        "hint": "Update the density by p⁴(1−p)², then integrate p³.",
+        "solution": "The posterior is Beta(5,3). The three-head probability is (5/8)(6/9)(7/10)=7/24, using the successive predictive probabilities."
+      },
+      {
+        "problem": "Type A machines emit independent errors with probability 1/20. Type B machines emit errors with probability 1/4. The prior probability of type B is 1/5. Two independent tests of the same machine find exactly one error. How many consecutive additional errors are needed for P(B) to exceed 0.99?",
+        "hint": "Work in odds. Each new error multiplies the odds by 5.",
+        "solution": "Initial posterior odds are (1/4)( (1/4)(3/4) / ((1/20)(19/20)) ) =75/76. After k errors they are (75/76)5ᵏ. The threshold is odds >99, so k=3."
+      }
+    ]
+  },
+  "973": {
+    "goal": "Choose a sample space that respects order, dependence, and conditioning.",
+    "reference": "count",
+    "problems": [
+      {
+        "problem": "In a shuffled deck with 6 red and 6 blue cards, what is P(exactly two red cards appear before the third blue)?",
+        "hint": "Use positions of the first three blue cards, or count the first five colors.",
+        "solution": "The fifth card must be blue and the first four contain two of each. Count 6 patterns for those four, then choose the remaining 4 red positions among 7, giving 6·C(7,4)/C(12,6)=5/22."
+      },
+      {
+        "problem": "In a 5-card hand from a standard deck, condition on exactly two ranks being represented. What is the chance that the hand has a full house?",
+        "hint": "Compare the 3+2 and 4+1 partitions of five cards.",
+        "solution": "Choose the two ranks and choose which rank occurs more often in either class. The remaining weights are C(4,3)C(4,2)=24 and C(4,4)C(4,1)=4. The answer is 6/7."
+      },
+      {
+        "problem": "Three offices each receive two of six analysts via a uniformly chosen assignment. Two disjoint pairs of analysts must avoid sharing an office. What is the probability both pairs avoid it?",
+        "hint": "Inclusion–exclusion on the two forbidden pairings.",
+        "solution": "A specified pair shares an office with probability 1/5. Conditional on that event, the second pair shares with probability 1/3. Hence 1−2/5+1/15=2/3."
+      }
+    ]
+  },
+  "974": {
+    "goal": "Move between exact counting, indicator expectations, and collision approximations.",
+    "reference": "count",
+    "problems": [
+      {
+        "problem": "Eight independent draws are uniform over five symbols. Find the probability exactly three symbols appear.",
+        "hint": "Choose the used symbols, then count onto assignments.",
+        "solution": "C(5,3)(3⁸−3·2⁸+3)/5⁸ = 57960/390625."
+      },
+      {
+        "problem": "Throw n independent balls into n equally likely boxes. As n grows, what is the limiting expected FRACTION of boxes holding exactly two balls? Are these box events independent?",
+        "hint": "Examine a single box.",
+        "solution": "Each occupancy is Binomial(n,1/n). Its probability of two tends to e⁻¹/2. The expectation uses linearity. Occupancies are dependent because the total count is fixed."
+      },
+      {
+        "problem": "For m independent draws from n equally likely labels, use an approximation to estimate the smallest m for a 90% chance of a collision, for n=10,000.",
+        "hint": "Expand log P(no collision) as a sum of log(1−k/n).",
+        "solution": "P(no collision)≈exp(−m(m−1)/(2n)). Solve m(m−1)≈2n log 10. This gives about 215 draws. The exact check multiplies (1−k/n) for k=0 through m−1."
+      }
+    ]
+  },
+  "975": {
+    "goal": "Recognize uniform ranks and count dependent matches without treating them as independent.",
+    "reference": "count",
+    "problems": [
+      {
+        "problem": "Pair up 2n people uniformly at random. Each has exactly one designated partner, in n disjoint pairs. Find the mean and variance of the number of designated pairs matched.",
+        "hint": "Use pair indicators and compute a joint probability for two disjoint pairs.",
+        "solution": "Let p=1/(2n−1). The mean is np. The joint probability is p/(2n−3) for n≥2. Thus Var=n p(1−p)+n(n−1)(p/(2n−3)−p²). For n=1 variance is zero."
+      },
+      {
+        "problem": "What is the distribution of the length of the cycle containing item 1 in a uniform permutation of n items? Use it to find the expected number of k-cycles.",
+        "hint": "Count the permutations with item 1 in a k-cycle, then count items in k-cycles.",
+        "solution": "There are C(n−1,k−1)(k−1)!(n−k)!=(n−1)! permutations for each k. The length is uniform on 1,…,n. The expected number of items in k-cycles is 1, hence the expected number of k-cycles is 1/k."
+      },
+      {
+        "problem": "In a uniform permutation of n distinct prices, an observation is a record if it exceeds every earlier price. Find the mean and variance of the number of records.",
+        "hint": "Encode a permutation by each new observation’s rank among the observations so far.",
+        "solution": "The successive relative ranks are independent and uniform on 1,…,k by the bijection between rank sequences and permutations. The record indicators therefore have mean 1/k. The total mean is Σ1/k and variance is Σ(1/k)(1−1/k)."
+      }
+    ]
+  },
+  "976": {
+    "goal": "Identify useful indicators and keep joint probabilities for overlapping events straight.",
+    "reference": "ev",
+    "problems": [
+      {
+        "problem": "Shuffle m red and n black cards in a line. How many color changes are expected? How does putting the cards in a circle change the expectation?",
+        "hint": "Sum indicators over neighboring pairs.",
+        "solution": "For N=m+n≥2, each edge has probability 2mn/[N(N−1)] of a change. The line expectation is 2mn/N. Counting all N directed adjacencies once around the circle gives 2mn/(N−1)."
+      },
+      {
+        "problem": "A team draws k distinct names uniformly out of n; another independently does the same. Find the conditional distribution given the first team, mean and variance of the overlap.",
+        "hint": "Fix the first k names.",
+        "solution": "Hypergeometric(n,k,k), so mean k²/n and variance k(k/n)(1−k/n)(n−k)/(n−1) for n>1. Conditional moments do not depend on the first team’s identities, so these are also unconditional."
+      },
+      {
+        "problem": "A uniform permutation of 1,…,n has an inversion at (i,j) when i<j but the value at i exceeds the value at j. Derive the mean and variance of the inversion count.",
+        "hint": "Use successive relative ranks, or pair indicators grouped by triples.",
+        "solution": "The kth insertion adds an independent uniform integer on 0,…,k−1. Its mean is (k−1)/2 and variance (k²−1)/12. Summing gives n(n−1)/4 and n(n−1)(2n+5)/72."
+      }
+    ]
+  },
+  "977": {
+    "goal": "Apply the tower, total variance, and covariance identities to random environments.",
+    "reference": "ev",
+    "problems": [
+      {
+        "problem": "A daily fill rate P is uniform on [0,1]. Given P, n orders fill independently with chance P. Find the mean, variance and unconditional distribution of the number filled.",
+        "hint": "Combine E[Var(K|P)] with Var(E[K|P]).",
+        "solution": "Mean n/2. Variance n/6+n²/12=n(n+2)/12. Integrating C(n,k)pᵏ(1−p)ⁿ⁻ᵏ from 0 to 1 gives 1/(n+1) for every k."
+      },
+      {
+        "problem": "Each of N customers buys with probability p conditional on N; purchase decisions are independent given N. N is Poisson(λ). Find the covariance of numbers of buyers and nonbuyers.",
+        "hint": "Compute conditional covariance and covariance of conditional means.",
+        "solution": "The first term is −λp(1−p), the second +(Var N)p(1−p), so zero. In fact the two counts are independent Poisson after thinning."
+      },
+      {
+        "problem": "Independent rolls of a fair die continue until the first 6. Given exactly two 1s appeared before that 6, find the expected total rolls.",
+        "hint": "Strip out 2–5, then restore waiting times.",
+        "solution": "The retained rolls are 1 or 6. Exactly two 1s conditions the retained sequence to 1,1,6. Gaps are independent geometric(1/3) and independent of retained faces. Expected total is 9."
+      }
+    ]
+  },
+  "978": {
+    "goal": "Derive maximum, minimum, spacing and rank distributions without memorizing a table.",
+    "reference": "order",
+    "problems": [
+      {
+        "problem": "For n independent uniform [0,1] samples, find the expected second-largest value and the chance the gap above it exceeds g∈[0,1].",
+        "hint": "Use either the joint density of the top two, or the uniform simplex of spacings.",
+        "solution": "The second largest has Beta(n−1,2) distribution and mean (n−1)/(n+1). Each spacing is Beta(1,n), hence the gap tail is (1−g)ⁿ. Assumes n≥2."
+      },
+      {
+        "problem": "Given that the first of three i.i.d. continuous measurements lies between the other two, find the chance the fourth is the overall largest. Then find the chance the fourth lies below the first.",
+        "hint": "Use the uniform rank insertion for the fourth observation.",
+        "solution": "The fourth has four equally likely insertion slots independent of the previous ranks. One is above all three and two are below the original middle observation, so 1/4 and 1/2."
+      },
+      {
+        "problem": "Let X and Y be independent Exponential(λ) variables. Find the covariance of their min and max, and the probability max exceeds 3·min.",
+        "hint": "The min and the remaining wait from min to max are independent.",
+        "solution": "Write M=min ~ Exp(2λ) and max=M+D with independent D~Exp(λ). The covariance is Var(M)=1/(4λ²). P(D>2M)=E[e^(−2λM)]=1/2."
+      }
+    ]
+  },
+  "979": {
+    "goal": "Turn events into measurable regions and account for the sampling convention.",
+    "reference": "geom",
+    "problems": [
+      {
+        "problem": "Three independent uniform times on [0,1] are recorded. What is the chance the range is smaller than r? Use your result to compute the expected range.",
+        "hint": "Condition on the minimum and integrate the other two locations.",
+        "solution": "For 0≤r≤1, integrate 3·min(r,1−x)² dx to get 3r²−2r³. Integrating 1 minus this CDF over [0,1] gives 1/2."
+      },
+      {
+        "problem": "Two independent points are area-uniform in a disk of radius R. Find E[their squared separation] and P(the outer point is at least twice as far from the center as the inner point).",
+        "hint": "The squared radii are independent uniform variables up to scaling.",
+        "solution": "Symmetry gives zero expected dot product and E[r²]=R²/2, so separation squared has mean R². For U,V uniform on [0,1], P(max≥4min)=2∫₀¹⁄⁴(1−4u)du=1/4."
+      },
+      {
+        "problem": "Four independent uniform points on a circle form a quadrilateral almost surely. What is the probability its convex hull contains the center?",
+        "hint": "Count the complementary event using the unique point that starts a covering semicircle.",
+        "solution": "A hull excludes the center exactly when all points fit in an open semicircle, almost surely. The four possible starting points give disjoint events, each with probability (1/2)³. The desired probability is 1/2."
+      }
+    ]
+  },
+  "980": {
+    "goal": "Find a state that resets the process and account for the cost of each step.",
+    "reference": "markov",
+    "problems": [
+      {
+        "problem": "Independent uniform [0,1] draws are added until the total exceeds b, with 0≤b≤1. Find the variance of the number T of draws.",
+        "hint": "P(T>n) is a simplex volume, and T² is the sum of the first T odd numbers.",
+        "solution": "P(T>n)=bⁿ/n!. Hence E[T]=eᵇ and E[T²]=Σ(2n+1)bⁿ/n!=(2b+1)eᵇ. The variance is (2b+1)eᵇ−e²ᵇ."
+      },
+      {
+        "problem": "Roll a fair die repeatedly. Add 1 point for a 1 or 2, lose all accumulated points and restart for a 3, and cash out on a 4, 5 or 6. Find expected payout and expected roll count.",
+        "hint": "Solve from an arbitrary holding x, or condition on the last reset.",
+        "solution": "E[t]=2 by the geometric stopping time. A linear value f(x)=a x+b gives a=(a/3)+1/2=3/4 and b=(a+b)/3+b/6, so b=1/2."
+      },
+      {
+        "problem": "A task has two independent stages with rates λ and μ. Independently, a rate r exponential alarm resets both stages whenever it fires, with the task restarting immediately. Find expected completion time.",
+        "hint": "Set up first-event equations for the two stages.",
+        "solution": "E₁=1/(λ+r)+λE₂/(λ+r)+rE₁/(λ+r), so E₁=1/λ+E₂. E₂=1/(μ+r)+rE₁/(μ+r). Thus E₁=1/λ+1/μ+r/(λμ)."
+      }
+    ]
+  },
+  "981": {
+    "goal": "Track the longest suffix that can still complete a target pattern.",
+    "reference": "markov",
+    "problems": [
+      {
+        "problem": "Flip a fair coin. What is the chance HHT appears before HTH?",
+        "hint": "Use suffix states H, HH and HT.",
+        "solution": "Once HH occurs, repeated H keeps HH and the next T wins for HHT. From H, half the time move to HH, half to HT. From HT, H loses while T resets to empty, equivalent to waiting for H. Thus p=1/2+p/4=2/3."
+      },
+      {
+        "problem": "For an independent p-coin, find the expected flips to see three consecutive heads. Also derive a general formula for k.",
+        "hint": "From a streak of j, a tail resets to zero.",
+        "solution": "Solving Eⱼ=1+pEⱼ₊₁+(1−p)E₀ with Eₖ=0 gives E₀=(1+p+⋯+pᵏ⁻¹)/pᵏ. For k=3 this is (1+p+p²)/p³."
+      },
+      {
+        "problem": "What is the expected wait for HTHH on a fair coin? Identify exactly which overlaps matter.",
+        "hint": "Use a suffix-state recurrence, or the fair-coin betting argument with matching prefixes and suffixes.",
+        "solution": "The nonempty borders have lengths 1 and 4. Start a unit bettor immediately before each flip, rolling their capital at fair odds on successive target letters. When the pattern hits, the surviving capital is 2+16=18. Each turn contributed one unit in expectation. The stopping argument is valid since disjoint four-flip blocks each have a fixed positive success chance."
+      }
+    ]
+  },
+  "982": {
+    "goal": "Separate first-hit equations from equilibrium, and use symmetry to reduce states.",
+    "reference": "markov",
+    "problems": [
+      {
+        "problem": "A particle moves on a cycle of length n, taking one step clockwise or counterclockwise with equal probability. Starting d edges clockwise from a target, find expected time to hit it.",
+        "hint": "Cut the cycle at the target.",
+        "solution": "Set E₀=Eₙ=0 and Eᵢ=1+(Eᵢ₋₁+Eᵢ₊₁)/2. The solution is Eᵢ=i(n−i). Thus the expected positive return time from the target is 1+E₁=n."
+      },
+      {
+        "problem": "A walker on the complete graph with n vertices never stays put and chooses neighbors uniformly. Starting from a vertex other than A or B, what is the chance A is hit first, and the expected wait until either?",
+        "hint": "The hazard is constant before either is hit.",
+        "solution": "Probability of hitting one of them next is 2/(n−1) at every step before absorption, so the waiting time is geometric with mean (n−1)/2. Symmetry gives 1/2 for A."
+      },
+      {
+        "problem": "Start at vertex 0 of a 4-cycle. At each step move clockwise with chance 3/4 or counterclockwise with chance 1/4. Find expected time to vertex 2.",
+        "hint": "Use states 0, 1, 3 with vertex 2 absorbing.",
+        "solution": "E₁=1+E₀/4 and E₃=1+3E₀/4. Thus E₀=1+(3/4)E₁+(1/4)E₃=2+3E₀/8, giving 16/5."
+      }
+    ]
+  },
+  "983": {
+    "goal": "Compute ruin probabilities and exit times, and check when optional stopping is justified.",
+    "reference": "walk",
+    "problems": [
+      {
+        "problem": "A nearest-neighbor walk on 0,…,10 starts at 3 and is absorbed at the endpoints. Up probability is 2/3. Find P(hit 10) and E[exit time].",
+        "hint": "Use the exponential martingale for position and then subtract the mean drift per step.",
+        "solution": "With ratio q/p=1/2, P(hit 10)=(1−2⁻³)/(1−2⁻¹⁰)=896/1023. The drift is 1/3, so E[T]=3(10·896/1023−3). The finite interval supplies a geometric tail bound for T."
+      },
+      {
+        "problem": "A fair walk starts at zero and stops at −3 or +7. Find E[T conditional on exit at +7].",
+        "hint": "Compute E[T·1{exit up}] by solving a Poisson equation using the exit probabilities.",
+        "solution": "Shift to [0,10], start at i=3. The probability of upper exit is pᵢ=i/10. The weighted time gᵢ satisfies gᵢ=pᵢ+(gᵢ₋₁+gᵢ₊₁)/2 with zero boundaries. Its solution is i(100−i²)/30. Divide by p₃ for 91/3."
+      },
+      {
+        "problem": "A fair integer walk starts at 0 and stops on first reaching +1, with no lower boundary. Does optional stopping give E[S_T]=0?",
+        "hint": "Compare with hitting +1 before −m.",
+        "solution": "The probability of reaching +1 before −m is m/(m+1), so eventual upper hitting has probability 1 and S_T=1. Expected time to exit [−m,1] is m, and T dominates those exit times, so E[T]=∞. Bounded increments alone do not justify applying optional stopping here."
+      }
+    ]
+  },
+  "984": {
+    "goal": "Use geometric stages, inclusion–exclusion and Poissonization for collection times.",
+    "reference": "collect",
+    "problems": [
+      {
+        "problem": "Draw from n equally likely coupons until all appear. Derive the mean and variance, then estimate which stage accounts for most of the variance.",
+        "hint": "Each new type starts a geometric waiting stage.",
+        "solution": "The independent waits have success probabilities k/n for k=n down to 1. Mean nHₙ and variance Σ(n²/k²−n/k). The final k=1 term contributes asymptotically 6/π² of the variance."
+      },
+      {
+        "problem": "Coupon probabilities are 1/2, 1/3 and 1/6. Find the expected number of draws needed to see all three.",
+        "hint": "Sum the tail using inclusion–exclusion.",
+        "solution": "E[T]=Σ1/pᵢ−Σ1/(pᵢ+pⱼ)+1 = 11−(6/5+3/2+2)+1=73/10."
+      },
+      {
+        "problem": "Independent boxes contain two i.i.d. uniform coupon draws each. Does the expected number of boxes to complete the collection equal half the classical expected draw count? Obtain an exact formula for n types.",
+        "hint": "Finish within t boxes iff all types appear in the first 2t draws.",
+        "solution": "Sum P(T>2t) for t≥0, where T is the draw count. The result is Σ from j=1 to n of (−1)ʲ⁺¹ C(n,j)/[1−(1−j/n)²]. The box count is ceil(T/2), retaining half a box when T is odd."
+      }
+    ]
+  },
+  "985": {
+    "goal": "Use thinning and memorylessness, and distinguish a random arrival from a random inspection.",
+    "reference": "clocks",
+    "problems": [
+      {
+        "problem": "Two independent Poisson streams have rates 2 and 3. Given five combined arrivals by time 1, what is the probability exactly two came from the first stream and the final arrival was one of them?",
+        "hint": "Given the count, time order is independent of the labels.",
+        "solution": "Labels are i.i.d. with chance 2/5 of stream one. The probability is C(4,1)(2/5)²(3/5)³=432/3125."
+      },
+      {
+        "problem": "Buses follow a stationary Poisson process of rate λ. At an independent observation time, find the expected gap containing that time. Compare it to the mean gap between successive buses.",
+        "hint": "Split the observed gap into age and residual time.",
+        "solution": "In a stationary Poisson process, both backward and forward waits are independent Exp(λ). Their sum has mean 2/λ; a gap sampled from the sequence of buses has mean 1/λ."
+      },
+      {
+        "problem": "Independent exponential clocks ring at rates 1, 2 and 4. Find the probability the slowest clock rings second and the expected time of the second ring.",
+        "hint": "Condition on the identity of the first clock.",
+        "solution": "P(slowest second)=(2/7)(1/5)+(4/7)(1/3)=26/105. Mean second time is 1/7+(1/7)/6+(2/7)/5+(4/7)/3=29/70."
+      }
+    ]
+  },
+  "986": {
+    "goal": "Write a Bellman recursion, back out thresholds, and distinguish expected payoff from win probability.",
+    "reference": "stop",
+    "problems": [
+      {
+        "problem": "You may roll a fair die at most three times. The first roll is free and each additional roll costs 1/2. You keep the final roll. Find optimal play and expected net payoff.",
+        "hint": "Work backward using the continuation value net of the next cost.",
+        "solution": "With one roll left, V₁=3.5. With two, taking max(roll,3) gives V₂=4. With three, continuation is 3.5, so roll again on 1–3. With two rolls available, roll again on 1–2 or either on 3. V₃=17/4."
+      },
+      {
+        "problem": "Two independent uniform [0,1] scores are revealed sequentially. You can accept the first score or reject it and accept the second. Maximize the probability of selecting the larger score.",
+        "hint": "Condition on the first number x and compare the two winning probabilities.",
+        "solution": "Accept wins with probability x. Reject wins with 1−x. Threshold is 1/2 and integrating max(x,1−x) gives 3/4."
+      },
+      {
+        "problem": "A hidden prize is 0 or 10 with equal probability. You gain the prize if you buy at price 6. A signal, correct with probability 4/5, labels the prize high or low. How much would you pay for the signal?",
+        "hint": "Compute value before observing the signal, optimizing the action after each outcome.",
+        "solution": "Without signal, skip. After high, expected prize is 8 and net gain 2. After low, skip. Either report occurs with probability 1/2, so information is worth 1."
+      }
+    ]
+  },
+  "987": {
+    "goal": "Model the payoff, identify the correct state, and reason about adversarial versus random opponents.",
+    "reference": "game",
+    "problems": [
+      {
+        "problem": "Roll a die repeatedly. A wins if cumulative sum lands on an even number on an odd-numbered roll before B wins by landing on an even sum on an even roll. Stop at the first even sum after the start. Find A's chance.",
+        "hint": "After each non-stopping roll, the current parity is odd.",
+        "solution": "At every step there is probability 1/2 of landing on even, whatever the previous parity. Thus T~Geometric(1/2). P(T odd)=Σ(1/2)^(2k+1)=2/3."
+      },
+      {
+        "problem": "Players alternate removing 1, 3 or 4 stones from a pile. Last move wins. Characterize losing starting positions and justify the pattern.",
+        "hint": "Calculate a full period and verify it closes under the recurrence.",
+        "solution": "The losing residues mod 7 are 0 and 2. Their legal moves reach winning residues. Residues 1,3,4,5,6 each have a legal move to residue 0 or 2, including within the first period. Induction proves the claim."
+      },
+      {
+        "problem": "Two players each choose H or T simultaneously. Player A gets +2 on HH, +1 on TT and −1 on mismatch. Player B gets the negative. Find the mixed equilibrium and value.",
+        "hint": "Make each opponent indifferent between their two pure choices.",
+        "solution": "If opposing H probability is p, playing H yields A 3p−1 while playing T yields 1−2p. Equating gives p=2/5. By symmetry both use 2/5 and the value to A is 1/5."
+      }
+    ]
+  },
+  "988": {
+    "goal": "Distinguish unconditional value from value conditional on a trade, and size bets for the stated objective.",
+    "reference": "markets",
+    "problems": [
+      {
+        "problem": "Value V is Uniform[0,100]. A seller accepts your bid b if V≤b. You value the item at 1.6V+10. Find the profit-maximizing bid b in [0,100].",
+        "hint": "Multiply expected profit conditional on acceptance by acceptance probability.",
+        "solution": "Acceptance chance is b/100 and E[V|accept]=b/2. Expected profit is (b/100)(10−0.2b). The interior maximum is b=25 with expected profit 1.25."
+      },
+      {
+        "problem": "A contract pays the greater of two fair die rolls. One trader sees the first roll and sells at your bid b only when their conditional expected value is strictly below b. For b=4.7, what is your expected profit per opportunity?",
+        "hint": "For first roll x, condition on how many second roll outcomes fall below x.",
+        "solution": "Conditional mean is 3.5+x(x−1)/12. The trader sells for x=1,2,3,4. Your expected profit is (1/6)Σ_{x=1}⁴[3.5+x(x−1)/12−4.7]=−47/90."
+      },
+      {
+        "problem": "A repeatable even-money wager wins with probability 0.58. Fractions of wealth are reinvested each round, with no leverage. Find the fraction maximizing long-run expected log growth and explain why it differs from maximizing one-round expected wealth.",
+        "hint": "Maximize p log(1+f)+(1−p) log(1−f).",
+        "solution": "The strictly concave objective has derivative p/(1+f)−(1−p)/(1−f), zero at f=2p−1=0.16. One-round expected wealth is increasing in f and is maximized by betting everything, which risks zero wealth."
+      }
+    ]
+  },
+  "989": {
+    "goal": "Know when to use a normal or Poisson approximation and when to give a rigorous bound.",
+    "reference": "stats",
+    "problems": [
+      {
+        "problem": "For 400 independent fair coin flips, estimate P(at least 220 heads) using a normal approximation with continuity correction. Also give a one-sided Chebyshev bound.",
+        "hint": "The mean is 200 and the standard deviation is 10.",
+        "solution": "Normal approximation is 1−Φ(1.95)≈0.026. Cantelli's inequality at distance 20 gives 100/(100+400)=0.20."
+      },
+      {
+        "problem": "A million independent requests each fail with probability 2×10⁻⁶. Approximate the chance of at least four failures and identify a situation in which that approximation would be misleading.",
+        "hint": "Use Poisson(2), then consider dependence.",
+        "solution": "Approximate tail is 1−e⁻²(1+2+2+8/6)≈0.143. Shared outages create clustered failures and break the independent rare-event model even if each request has the same marginal rate."
+      },
+      {
+        "problem": "A strategy wins independently with unknown probability p. How many observations suffice to guarantee that the empirical fraction differs from p by at most 0.02 with probability at least 0.95, using Hoeffding?",
+        "hint": "Invert 2exp(−2nε²)≤0.05.",
+        "solution": "n≥ceil(log(40)/(2·0.02²))=4612. The guarantee is uniform in p under independence."
+      }
+    ]
+  },
+  "990": {
+    "goal": "Translate independent sums and modular constraints into products or transforms.",
+    "reference": "count",
+    "problems": [
+      {
+        "problem": "Eight independent fair dice are rolled. Give an exact coefficient formula for the probability the sum is 32, then use symmetry to give another coefficient for the same probability.",
+        "hint": "Subtract 1 from each die, or replace each face x with 7−x.",
+        "solution": "The answer is [z²⁴](1+z+⋯+z⁵)⁸/6⁸. Reflection sends 32 to 56−32=24 and gives [z¹⁶] of the same polynomial divided by 6⁸."
+      },
+      {
+        "problem": "Find the probability an odd number of heads appears from independent coins with probabilities p₁,…,pₙ. Then specialize to four coins each with p=3/4.",
+        "hint": "Compute E[(−1)^H].",
+        "solution": "The expectation factors as ∏(1−2pᵢ). Since it is P(even)−P(odd), the odd probability is (1−∏(1−2pᵢ))/2. For four p=3/4 coins it is 15/32."
+      },
+      {
+        "problem": "Three independent random variables are uniform on {0,1,2}. Find the probability their sum is a multiple of 4, and give a method that generalizes to hundreds of variables.",
+        "hint": "Multiply polynomials while folding powers modulo z⁴−1.",
+        "solution": "Sum 0 has one outcome. Sum 4 has six outcomes of types 2+2+0 and 2+1+1, three each. Total probability 7/27. In general, convolve residue probabilities modulo the target modulus."
+      }
+    ]
+  },
+  "991": {
+    "goal": "Prove lower bounds and design strategies that attain them when possible.",
+    "reference": "logic",
+    "problems": [
+      {
+        "problem": "Exactly one of 27 coins is heavier and all others have the same weight. Find and prove the minimum number of balance weighings required. What if we know only that the bad coin is either heavier or lighter? Can three weighings suffice?",
+        "hint": "Each weighing has at most three outcomes, and the second case has 54 states.",
+        "solution": "With a heavier coin, split into equal thirds and weigh two groups, leaving one of three groups. Repeat three times; 3²<27 proves minimality. With unknown direction there are 54 distinct coin-and-direction answers, too many for 3³ leaves."
+      },
+      {
+        "problem": "An array of 31 ordered boxes contains an unknown boundary between safe and unsafe. You may test a box using one of two probes that break on unsafe boxes. Find the least worst-case number of tests to locate the boundary.",
+        "hint": "If there are k tests, successive first-probe jumps can be k,k−1,…,1.",
+        "solution": "Two probes can resolve at most k(k+1)/2 boxes in k tests: any first unsafe result leaves only a linear search with the second probe. Seven tests cover 28 boxes, eight cover 36, so eight suffice and are necessary."
+      },
+      {
+        "problem": "On a 6×6 grid of lights, a move flips exactly one whole row or one whole column. Can you go from a blank grid to one where exactly two diagonally adjacent lights are on? Characterize reachability.",
+        "hint": "Look at the parity in any 2×2 rectangle, then show the constraints suffice.",
+        "solution": "Every rectangle has even parity after any sequence, so a rectangle containing exactly one desired light rules out the target. Conversely a matrix satisfying the condition obeys aᵢⱼ=aᵢ₁⊕a₁ⱼ⊕a₁₁, which can be realized as one row bit XOR one column bit."
+      }
+    ]
+  },
+  "992": {
+    "goal": "Design unbiased estimators and use simulation to audit a derivation.",
+    "reference": "stats",
+    "problems": [
+      {
+        "problem": "Estimate a rare event with probability about 10⁻⁴ by independent Bernoulli simulation. How many runs give approximately 10% relative standard error?",
+        "hint": "Var(p̂)=p(1−p)/N.",
+        "solution": "Relative SE is sqrt((1−p)/(Np)). Set it to 0.1 to obtain N≈10⁶. An estimate of zero with 100 runs offers very little information about such an event."
+      },
+      {
+        "problem": "Design a Monte Carlo check for the chance that the first pattern among HHT and HTH is HHT. How would truncating every run at five flips change what you estimate?",
+        "hint": "Treat timeout as censoring and track suffixes.",
+        "solution": "Simulate independent fair flips per run, retaining up to the last three, and stop when either pattern is seen. Average winner indicators. Dropping timeouts estimates P(HHT wins | a winner by flip 5), and treating them as losses estimates P(HHT wins by flip 5). Neither automatically estimates the unrestricted probability."
+      },
+      {
+        "problem": "To estimate E[e^U] with U uniform on [0,1], compare averaging e^U and e^(1−U) to using two independent draws. Prove variance is reduced per two evaluations.",
+        "hint": "The two functions have opposite monotonicity in U.",
+        "solution": "Both means equal e−1. The paired variance is half Var(e^U) plus half Cov(e^U,e^(1−U)). The covariance is e−(e−1)²<0, so it improves over independent pairs."
+      }
+    ]
+  },
+  "993": {
+    "goal": "Solve this set without hints, then explain the model, assumptions, and a way to check each answer aloud.",
+    "reference": "mock",
+    "problems": [
+      {
+        "problem": "A jar contains two fair coins, one p=1/4 coin, and one p=3/4 coin. Draw a coin uniformly and flip it repeatedly. Given exactly two flips were needed for the first head, find the chance you next see HH before the next T.",
+        "hint": "Update the latent coin distribution, then average p².",
+        "solution": "Likelihood of TH is (1−p)p. Aggregated posterior weights for p=(1/4,1/2,3/4) are (3,8,3)/14. Two immediate heads have probability [3/16+8/4+27/16]/14=31/112."
+      },
+      {
+        "problem": "A dealer reveals cards from a shuffled pile of 4 red and 2 black cards. You may stop before any reveal or after any shown card. Gain 1 for red and lose 2 for black. Find the optimal expected payoff starting at zero.",
+        "hint": "Let V(r,b) be the maximum incremental value, with stop payoff zero.",
+        "solution": "Use V(r,b)=max(0,[r(1+V(r−1,b))+b(−2+V(r,b−1))]/(r+b)), V(r,0)=r and V(0,b)=0. For r=0,…,4, the b=1 row is (0,0,2/3,3/2,12/5), and the b=2 row is (0,0,0,2/5,16/15). So the value is 16/15."
+      },
+      {
+        "problem": "Four independent uniform numbers are revealed. A payout is the second-smallest. A trader who has seen the minimum tells you it exceeds 1/4. Compute a fair price conditional on that message and the chance the payout exceeds 1/2.",
+        "hint": "Conditional on all observations exceeding 1/4, rescale the four i.i.d. variables.",
+        "solution": "The mean is 1/4+(3/4)(2/5)=11/20. P(second-smallest>1/2) is P(at most one draw ≤1/2) = (2/3)⁴+4(1/3)(2/3)³=16/27."
+      }
+    ]
+  },
+  "994": {
+    "goal": "Work under interview conditions and defend the state, stopping rule and reasonableness of your answer.",
+    "reference": "mock",
+    "problems": [
+      {
+        "problem": "An urn starts with one red and two blue balls. Each draw replaces the ball and adds another of its color. Find the probability that the next four draws contain exactly two red draws, and that both red draws are consecutive given this count.",
+        "hint": "For fixed totals, every ordering has the same probability.",
+        "solution": "One ordered string with two red and two blue has probability (1·2·2·3)/(3·4·5·6)=1/30. Six strings give probability 1/5. Three of the six have adjacent reds, so the conditional probability is 1/2."
+      },
+      {
+        "problem": "Three analysts arrive independently at uniform times in an hour. Two chat if their arrivals differ by at most 15 minutes. Find the chance the chat network is connected.",
+        "hint": "Connectivity holds when both interior gaps between ordered arrivals are ≤1/4 in hour units.",
+        "solution": "A spacing exceeds 1/4 with probability (3/4)³. Both exceed 1/4 with probability (1−1/2)³, by translating the uniform spacing simplex. Inclusion–exclusion gives 1−2(3/4)³+(1/2)³=9/32."
+      },
+      {
+        "problem": "You pay an entry fee to play a game. At every turn roll a fair die. On 1 or 2 the game ends, paying the accumulated score. On 3 or 4 add one and continue. On 5 or 6 double the score and continue. Starting at one, what is a risk-neutral fair fee?",
+        "hint": "Separate termination probability from multiplicative growth. Compare expected payout for games starting at x and x+1.",
+        "solution": "The game ends almost surely, but each nonterminal step contributes an expected multiplier of (1+2)/3=1. The expected payout from the initial unit, summed over termination at turn t, is Σ(1/3)·1^(t−1)=∞. Additions only increase it, so there is no finite risk-neutral fair fee."
+      }
+    ]
+  }
+}
